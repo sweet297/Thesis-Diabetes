@@ -1,0 +1,70 @@
+[build-system]
+requires = ["setuptools>=69", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "thesis-diabetes"
+version = "1.0.0"
+description = "Does SMOTE actually help XGBoost on diabetes prediction? An honest evaluation of the SMOTE+XGBoost+SHAP pipeline on Pima and NHANES."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Aya Mahboub" }]
+keywords = ["diabetes", "xgboost", "shap", "nhanes", "pima", "thesis"]
+
+dependencies = [
+    "pandas>=2.0",
+    "numpy>=1.24",
+    "scikit-learn>=1.3",
+    "xgboost>=2.0",
+    "imbalanced-learn>=0.11",
+    "shap>=0.44",
+    "scipy>=1.11",
+    "matplotlib>=3.7",
+    "seaborn>=0.12",
+    "joblib>=1.3",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.4",
+    "pytest-cov>=4.1",
+    "ruff>=0.1",
+    "jupyter>=1.0",
+    "ipykernel>=6.0",
+    "ipywidgets>=8.0",
+    "nbconvert>=7.0",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+addopts = "-ra --strict-markers"
+filterwarnings = [
+    "ignore::DeprecationWarning",
+    "ignore::FutureWarning",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "UP", "B", "SIM"]
+ignore = [
+    "E501",   # line length handled by formatter
+    "B008",   # function call in default argument — fine for dataclass defaults
+    "SIM108", # ternary refactor — not always clearer for multi-branch ML code
+]
+
+# Note: we deliberately do NOT enable N (pep8-naming) globally. ML code
+# follows a long-standing convention of uppercase feature-matrix names
+# (X, X_train, X_test) that pep8-naming complains about. Keeping the
+# convention matches scikit-learn, statsmodels, and every ML paper.
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["N802", "N803", "N806"]  # test function names can shout; X allowed
