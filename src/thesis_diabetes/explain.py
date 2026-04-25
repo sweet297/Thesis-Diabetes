@@ -51,7 +51,7 @@ def explain(pipeline: ImbPipeline, X: pd.DataFrame,
     try:
         explainer = shap.TreeExplainer(model)
         values = explainer(X_t)
-    except ValueError as err:
+    except ValueError:
         # SHAP TreeExplainer currently fails on some XGBoost 3.x model dumps
         # due to base_score string parsing. Fall back to model-agnostic SHAP.
         X_bg = X_t[: min(200, len(X_t))]
